@@ -1,0 +1,12 @@
+.git
+env
+.env*
+.link
+.tables*
+games
+backup-*
+out
+node_modules
+tools
+api/tests
+ui/voices/local.bin

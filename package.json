@@ -1,0 +1,7 @@
+{
+  "name": "56-card-game",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "bun api/index.tsx" },
+  "dependencies": { "mongodb": "7.10.1", "qrcode": "1.5.4" }
+}

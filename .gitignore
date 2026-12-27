@@ -1,0 +1,23 @@
+# Secrets never belong in this repository
+.env
+.env.*
+/env/*
+!/env/env.sample
+*.pem
+*.key
+
+# Generated
+node_modules/
+/*.png
+
+# The secure link's program and state
+/.link/
+
+# Open tables and your own players' names stay on this computer
+.tables*
+/games/
+/backup-*/
+/ui/voices/local.bin
+out/
+*.onnx
+/voices-v1.0.bin
