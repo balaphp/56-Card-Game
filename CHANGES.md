@@ -2,6 +2,13 @@
 
 The version is the `VERSION` line in `api/index.tsx`. It is saved with every hand.
 
+## 1.0.23
+
+- The opening page says why the button is off: how many more letters the table code needs, or that the game is not answering.
+- The page asks for the recorded names of friends (`ui/voices/local.bin`) only where that file exists.
+- People who only watch are no longer sent the players' chat.
+- Visitors through the secure link are counted one by one for the limits.
+
 ## 1.0.22
 
 Made ready for the public internet, after a security review.

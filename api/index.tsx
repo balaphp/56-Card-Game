@@ -220,7 +220,7 @@ if (STORE) try { for (const r of JSON.parse(await Bun.file(STORE).text())) try {
 if (MONGO) await Promise.race([attach(), Bun.sleep(8000)]);
 /** Changes when the page or a voice does, so open browsers reload and never keep playing an old recording. */
 let versionNow = "", versionAt = 0;
-const version = () => Date.now() - versionAt < 3000 ? versionNow : (versionAt = Date.now(), versionNow = String(Math.max(...["page.html", "calls.js", ...[..."0123456789abt"].map(v => "voices/" + v + ".bin")].map(f => Bun.file(UI + "/" + f).lastModified || 0))));
+const version = () => Date.now() - versionAt < 3000 ? versionNow : (versionAt = Date.now(), versionNow = String(Math.max(...["page.html", "calls.js", ...[..."0123456789abt"].map(v => "voices/" + v + ".bin"), "voices/local.bin"].filter(f => existsSync(UI + "/" + f)).map(f => Bun.file(UI + "/" + f).lastModified))));
 
 /** The address phones should open. A laptop on localhost gives out its home network address instead. */
 function publicBase(req: Request, u: URL) {
@@ -237,7 +237,7 @@ const freeSeat = (r: Room) => r.g && r.g.phase !== "over" ? undefined : [0, 2, 4
 function sync(r: Room) {
   for (const ws of r.socks) {
     const seat = r.seats.findIndex(s => s && !s.bot && s.token === ws.data.token);
-    ws.send(JSON.stringify({ t: "state", code: r.code, link: (calls?.secureLink() || ws.data.base) + "/?t=" + r.code, seat, screen: !!r.screen && ws.data.token === r.screen, hasScreen: !!r.screen, seats: r.seats.map((s, i) => s && { name: s.name, bot: s.bot, ready: !!s.ready, v: s.bot ? cast(r)[i] : voiceOf(r, i), sex: s.sex, on: s.bot || online(r, i), ...(calls && !s.bot ? { id: calls.publicId(s.token), call: calls.inCall(r, s.token) } : {}) }), chat: r.chat, hist: r.hist, page: version(), game: r.g ? { id: gameId(matchOf(r)), hand: handNo(r) } : null, g: r.g && view(r.g, seat) }));
+    ws.send(JSON.stringify({ t: "state", code: r.code, link: (calls?.secureLink() || ws.data.base) + "/?t=" + r.code, seat, screen: !!r.screen && ws.data.token === r.screen, hasScreen: !!r.screen, seats: r.seats.map((s, i) => s && { name: s.name, bot: s.bot, ready: !!s.ready, v: s.bot ? cast(r)[i] : voiceOf(r, i), sex: s.sex, on: s.bot || online(r, i), ...(calls && !s.bot ? { id: calls.publicId(s.token), call: calls.inCall(r, s.token) } : {}) }), chat: seat < 0 ? [] : r.chat, names: existsSync(UI + "/voices/local.bin"), hist: r.hist, page: version(), game: r.g ? { id: gameId(matchOf(r)), hand: handNo(r) } : null, g: r.g && view(r.g, seat) }));
   }
   record(r); plan(r); save(r);
 }
@@ -475,7 +475,11 @@ if (HOSTED) for (const s of [5, 15, 30, 60]) setTimeout(async () => {
 }, s * 1000).unref();
 process.on("SIGTERM", async () => { clearTimeout(saving); await Promise.race([write().then(flush), Bun.sleep(3000)]); process.exit(0); });
 
-const addressOf = (req: Request, srv: any) => HOSTED && req.headers.get("x-real-ip") || srv.requestIP(req)?.address || "";
+const addressOf = (req: Request, srv: any) => {
+  const from = srv.requestIP(req)?.address || "";
+  // The secure link's program runs on this computer and names the visitor, so its visitors are not counted as one.
+  return HOSTED && req.headers.get("x-real-ip") || /^(::ffff:)?127\.|^::1$/.test(from) && req.headers.get("cf-connecting-ip") || from;
+};
 /** Another website's page may not open connections in its visitors' browsers. */
 function sameSite(req: Request, u: URL) { const o = req.headers.get("origin"); try { return !o || new URL(o).host === u.host; } catch { return false; } }
 const HEADERS = { "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "content-security-policy": "frame-ancestors 'none'; base-uri 'none'; object-src 'none'" };
