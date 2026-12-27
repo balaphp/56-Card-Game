@@ -169,7 +169,7 @@ function canShow(bids: Bid[], hand: Card[], suit: string, seat: number) {
   return hand.some(c => c.s === suit && c.r === (next === "9" ? "9" : "J"));
 }
 /** The version of the players' brain, saved with every hand. Each fix that goes live adds one; CHANGES.md says what changed. */
-export const VERSION = "1.0.23";
+export const VERSION = "1.0.24";
 /** ms = how long to think before moving. 0 uses the quick rules only, which are also how imagined hands are played out. */
 export function botMove(v: View, ms = THINK): Move {
   if (v.phase === "bid") {

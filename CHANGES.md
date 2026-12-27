@@ -2,6 +2,12 @@
 
 The version is the `VERSION` line in `api/index.tsx`. It is saved with every hand.
 
+## 1.0.24
+
+- The screen of a phone no longer jumps up and down while the chat is open. The chat's text box was made anew with every change of the page, so the keyboard kept closing and opening. The box now stays, and it sits just above the keyboard.
+- A call has a bar of its own under the top row, with the words **Mute** or **Unmute** and **Leave**, and the number of people in the call. The button that starts a call says **Call**, or **Join** when others are already talking.
+- The microphone sign now means the call and nothing else. Bidding by voice left the top row: "Say your bid instead" stands in the bidding box, only when it is your turn and only outside a call. It listens for that one bid. The shared screen has "Listen for spoken bids".
+
 ## 1.0.23
 
 - The opening page says why the button is off: how many more letters the table code needs, or that the game is not answering.

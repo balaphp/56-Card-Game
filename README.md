@@ -26,7 +26,7 @@ Phones on the same Wi-Fi join by scanning the QR code, which gives the computer'
 
 ## Calls
 
-Press the phone button to start or join a call. Inside a call you can mute, turn your camera on, and tap somebody's picture to enlarge it, silence that person or hide their video, for yourself only. Bids by voice are off while you are in a call.
+Press **Call** at the top to start a call, or **Join** when others are already talking. A bar then shows **Mute**, the camera and **Leave**. You can also tap somebody's picture to enlarge it, silence that person or hide their video, for yourself only. Bids by voice are off while you are in a call.
 
 Browsers give a page the microphone and camera only on `localhost` or https. For phones, open the menu on the computer that runs the game and press **Turn on the secure link for calls**. It uses Cloudflare's free quick tunnel, without an account. If `cloudflared` is not installed, the first use downloads it from Cloudflare's GitHub releases into `.link/`. While the link is on, anyone who has the address can open the game. The address changes each time. It stops when you turn it off or stop the game.
 

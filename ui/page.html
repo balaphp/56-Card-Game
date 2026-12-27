@@ -93,7 +93,7 @@ h2{font-size:26px;margin:0;line-height:1.1}p{margin:0 0 10px}.hint{color:var(--d
 .suit{font-size:27px;line-height:1;font-family:"Segoe UI Symbol","Apple Symbols",system-ui,sans-serif;background:#fff;color:var(--ink)}.suit:hover{background:#fff}.suit.h{color:#d1262b}.suit[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 0 0 4px var(--gold)}.suit.h[aria-pressed=true]{color:#d1262b}
 .say2>button{flex:1 1 0;padding:4px 2px;line-height:1.15;min-height:52px}.suit.nt{font:700 17px/1 "Baloo Chettan 2",system-ui,sans-serif}
 .chat{position:fixed;right:12px;bottom:12px;width:min(340px,calc(100vw - 24px));background:var(--ivory);color:var(--ink);border-radius:16px;padding:12px;z-index:8;box-shadow:0 14px 40px #000a;display:grid;gap:8px}
-.log{max-height:200px;overflow:auto;font-size:15px}.log div{overflow-wrap:anywhere}.chat form{display:grid;grid-template-columns:1fr auto;gap:6px}.chat input{background:#fff;box-shadow:0 0 0 1.5px #b7aa8c inset}.chat button{background:#dfe9e4;color:var(--ink)}
+.chat[hidden]{display:none}.log{max-height:200px;overflow:auto;font-size:15px}.log div{overflow-wrap:anywhere}.chat form{display:grid;grid-template-columns:1fr auto;gap:6px}.chat input{background:#fff;box-shadow:0 0 0 1.5px #b7aa8c inset}.chat button{background:#dfe9e4;color:var(--ink)}
 #err{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ivory);color:var(--ink);font-weight:700;border-radius:12px;padding:10px 16px;z-index:9;max-width:90vw;box-shadow:0 8px 24px #0008}#err:empty{display:none}
 dialog{max-width:560px;border:0;border-radius:18px;background:var(--ivory);color:var(--ink);padding:20px}dialog li{margin-bottom:6px}dialog ul{padding-left:20px}dialog button.go{width:100%}dialog button.soft{background:#dfe9e4;color:var(--ink)}dialog::backdrop{background:#041a1fcc}
 .screen .seat.me{display:block;width:clamp(82px,24cqmin,150px)}.screen .seat.me .d{position:absolute;margin:0}.screen .seat.me .face{display:block}.screen .seat.me .face.p{display:grid}.screen .seat.me .n{margin-top:-9px}
@@ -110,17 +110,19 @@ dialog{max-width:560px;border:0;border-radius:18px;background:var(--ivory);color
 .bottom>.hand{--w:clamp(46px,calc((100vh - 520px)/2.84),94px);display:grid;grid-template-columns:repeat(4,var(--w));gap:8px;justify-content:center;padding:2px 0}.hand .card,.hand .card+.card{margin:0;transform:none}.hand .can:hover,.hand .can:focus-visible,.hand .early:not(.drag){transform:translateY(-6px)}
 .say{padding:0;line-height:1.25;font-size:19px}.bid{width:100%}.num{grid-template-columns:44px 46px 44px}.say2>button{font-size:17px;min-height:44px}}
 @media(min-width:900px) and (max-height:665px){.bottom>.hand{--w:46px;grid-template-columns:repeat(8,var(--w));gap:5px}}
-@media(max-width:620px){.tools.oncall button{width:38px}#app{padding-inline:8px}.top{gap:6px}.ttl{flex-direction:column;align-items:flex-start;gap:1px;min-width:0}.top h2{font-size:12px}.tools{gap:4px}.tools button{width:38px;padding:0}.tools svg{width:21px}.score{font-size:18px;padding:2px 10px;line-height:34px}.bid{padding:8px}}
+@media(max-width:620px){#app{padding-inline:8px}.top{gap:6px}.ttl{flex-direction:column;align-items:flex-start;gap:1px;min-width:0}.top h2{font-size:12px}.tools{gap:4px}.tools button{width:38px;padding:0}.tools .tel{padding:0 9px;gap:4px;font-size:14px}.tools svg{width:21px}.score{font-size:18px;padding:2px 10px;line-height:34px}.bid{padding:8px}}
 /* a small phone: only the short form of each bid fits around the table */
 @media(max-height:700px) and (max-width:899px){.now small,.said .call{display:none}.said{gap:2px;max-width:46cqmin}.said small,.said small.last{display:block;font-size:11px;padding:0 4px;line-height:1.25}.said small.last{font-weight:700;background:#fff;box-shadow:0 0 0 2px var(--gold)}.said small.last.pass{background:#bcd3cf}.said small.last.dbl{background:var(--gold)}.seat.me .said{max-width:32cqmin}}
 @media(max-height:700px){.say2>button{min-height:44px}.bid{gap:6px}.hand{padding:4px 0 8px}}
 /* calls: pictures lie over the faces at the table */
 .film{position:fixed;z-index:2;border-radius:50%;border:4px solid var(--blue);object-fit:cover;background:var(--deep);cursor:pointer}.film.r{border-color:var(--red)}.film:not(.own,.wide){clip-path:inset(0 0 9px)}.film.own{transform:scaleX(-1);border-color:var(--gold);pointer-events:none}.film.wide{z-index:8;border-radius:12px;border:0}.film[hidden],.callcard[hidden]{display:none}
-.tools .no{background:var(--ivory);color:var(--ink)}.tools .end{background:var(--redbg)}
+.cbar{grid-column:1/-1;display:flex;align-items:center;gap:6px;padding:5px 5px 5px 12px;border-radius:14px;background:#1d6b45;font-weight:700;font-size:15px}.cbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cbar button,.tools .tel,.say3{display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px}.cbar button{min-height:44px;padding:0 11px}.cbar .no{background:var(--ivory);color:var(--ink)}.cbar .end{background:var(--redbg)}.cbar svg,.say3 svg{flex:none;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tools .tel{width:auto;padding:0 11px}.say3{justify-self:center;min-height:44px;padding:0 16px}
 .inc{position:absolute;left:calc(50% - var(--f)/2 - 17px);top:0;width:20px;height:20px;border-radius:50%;background:#2f9e5b;color:#fff;font:700 13px/16px system-ui;display:grid;place-items:center}.inc svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.500;stroke-linecap:round;stroke-linejoin:round}.seat.me .inc{position:static;order:2;margin-left:4px}
 .seat:not(.me) .inc~.d{left:calc(50% + var(--f)/2 - 3px)}
 .callcard{position:fixed;z-index:7;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100vw - 24px));background:var(--ivory);color:var(--ink);border-radius:18px;padding:12px;display:grid;gap:8px;text-align:center;box-shadow:0 14px 40px #000a}.callcard .big{aspect-ratio:4/3;border-radius:12px;background:var(--deep)}.callcard button:not(.go){background:#dfe9e4;color:var(--ink)}
-.tools.oncall button{width:40px}.tools .ring1{background:#2f9e5b}
+.tools .ring1{background:#2f9e5b}
 @media(prefers-reduced-motion:reduce){.trick .card.new,.trick.done .card,.seat.turn .face,.mat.dbl::after,.yours{animation:none}}
 </style></head><body>
 <main id="root"></main><div id="err" role="alert"></div>
@@ -137,6 +139,7 @@ dialog{max-width:560px;border:0;border-radius:18px;background:var(--ivory);color
 <li>The hand is dealt when everyone seated has pressed <b>I am ready</b>. Random virtual players take the empty seats.</li>
 <li>Virtual players are game programs. The server gives them their own eight cards and what everyone can see, nothing else. They ignore the table talk.</li>
 </ul><form method="dialog"><button class="go">Close</button></form></dialog>
+<div class="chat" id="chat" hidden><div class="log"></div><form><input id="say2" maxlength="160" autocomplete="off" placeholder="Message the table" aria-label="Message the table"><button>Send</button></form></div>
 <dialog id="menu"><form method="dialog" style="display:grid;gap:10px;min-width:230px"><button class="soft" data-m="invite">Copy invite link</button><button class="soft" id="sl" data-m="seclink" hidden>Turn on the secure link for calls</button><button class="soft" data-m="rules">How to play</button><button class="soft" id="mv" data-m="myvoice">My voice: male or female</button><button class="soft" id="rd" data-m="askagain">Deal this hand again</button><button class="soft" id="lv" data-m="askleave">Leave the table</button><button class="go">Back to the game</button></form></dialog>
 <dialog id="who" aria-labelledby="whot"><form method="dialog"><h2 id="whot"></h2><label>Your name<input maxlength="16" autocomplete="nickname" required></label><fieldset class="vx"><legend>The voice that speaks for you</legend><label><input type="radio" name="vx" value="m" required>Male</label><label><input type="radio" name="vx" value="f">Female</label></fieldset><button class="go">Take my seat</button><button type="button" class="soft" id="whob">Back</button></form></dialog>
 <dialog id="again"><h2>Deal this hand again?</h2><p>Everyone gets new cards, and this hand does not count. The match score goes back to what it was before it.</p><form method="dialog" style="display:grid;gap:10px"><button class="go">Keep this hand</button><button class="soft" data-m="redeal">Deal again</button></form></dialog>
@@ -188,7 +191,7 @@ function found(j){var was=JSON.stringify(taken);taken=j.seats||[];
  kind=j.is;if(sel>=0&&taken[sel]){sel=-1;home();err("That seat was just taken. Pick another.")}else if(sel<0&&was!==JSON.stringify(taken))home()}
 setInterval(function(){if(!st&&!document.hidden)look()},3000);
 root.addEventListener("input",function(e){if(e.target.id!=="cd")return;e.target.value=typed=cleanCode(e.target.value);kind="";look()});
-function home(){document.title=TITLE;root.className="home";var h;
+function home(){talk();document.title=TITLE;root.className="home";var h;
  if(naming&&sel<0){h="<h2>Pick your seat</h2><div class=choose><p>Table "+esc(typed)+"<br>Red plays Blue</p>";
   for(var k=0;k<6;k++){var at="' style='left:"+[50,17,17,50,83,83][k]+"%;top:"+[91,69,31,9,31,69][k]+"%'";
    h+=taken[k]?"<div class='pk full"+(k%2?"":" r")+at+"><b>"+esc(taken[k])+"</b><small>"+team(k)+"</small></div>":"<button class='pk"+(k%2?"":" r")+at+" data-a=pickseat data-v="+k+"><b>Sit here</b><small>"+team(k)+"</small></button>"}
@@ -220,7 +223,7 @@ function face(i,q){if(!q.bot)return "<span class='face p' data-seat="+i+">"+esc(
  (lady?"<path d='M14 21q1-11 10-11t10 11q-4-7-10-8-6 1-10 8z' fill='"+H+"'/><circle cx=24 cy=16.5 r=1.3 fill='#c3222a'/>":i===5?"<g fill='"+H+"'><circle cx=16 cy=14 r=4.5 /><circle cx=21 cy=10.500 r=5 /><circle cx=28 cy=10.500 r=5 /><circle cx=32.500 cy=14 r=4.500 /></g>":"<path d='M14 20q-1-12 10-12t10 12q-2-5-5-6-6 1-10-1-4 2-5 7z' fill='"+H+"'/>")+
  "<circle cx=20 cy=22 r=1.4 fill='#1d1512'/><circle cx=28 cy=22 r=1.4 fill='#1d1512'/>"+(i===2?"<g fill=none stroke='#1d1512' stroke-width=1.2><circle cx=20 cy=22 r=3.600 /><circle cx=28 cy=22 r=3.600 /></g>":"")+
  (i===4?"<path d='M14.500 24q2 11 9.500 11t9.500-11q-3 4-9.500 3.500-6.500.5-9.500-3.500z' fill='"+H+"'/>":"")+(i===1||i===2?"<path d='M18.500 27.500q5.500-3.500 11 0-5.500 1.800-11 0z' fill='"+H+"'/>":"")+"<path d='M21 "+(i===4?30:29.500)+"q3 2 6 0' fill=none stroke='"+(i===4?"#f0c9b0":"#5b2a1c")+"' stroke-width=1.4 stroke-linecap=round /></svg></span>"}
-var IC={voice:"<path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12'/>",mic:"<rect x=9 y=3 width=6 height=11 rx=3 /><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/>",chat:"<path d='M4 5h16v11H10l-5 4v-4H4z'/>",calls:"<path d='M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1'/>",menu:"<path d='M4 7h16M4 12h16M4 17h16'/>"},chatOpen=false,callsOpen=false,readN=0;
+var IC={voice:"<path d='M4 9v6h4l5 4V5L8 9z'/><path d='M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12'/>",say:"<circle cx=9 cy=8 r=4 /><path d='M2.500 20a6.500 6.500 0 0 1 13 0M17 6.500a5 5 0 0 1 0 5M20 4a9 9 0 0 1 0 10'/>",chat:"<path d='M4 5h16v11H10l-5 4v-4H4z'/>",calls:"<path d='M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1'/>",menu:"<path d='M4 7h16M4 12h16M4 17h16'/>"},chatOpen=false,callsOpen=false,readN=0;
 function tool(a,label,on){return "<button data-k="+a+" data-a="+a+" aria-label='"+label+"' title='"+label+"'"+(on===undefined?"":" aria-pressed="+on)+"><svg viewBox='0 0 24 24' aria-hidden=true>"+IC[a]+"</svg></button>"}
 var seenCards=0,spokenKey="",spokenN=0;
 function update(m){var old=st;if(old&&old.page!==m.page){location.reload();return}st=m;naming=false;scanned=false;var g=m.g;
@@ -230,14 +233,15 @@ function update(m){var old=st;if(old&&old.page!==m.page){location.reload();retur
  if(!old&&!voiceOn&&wantVoice()&&AC){ac=ac||new AC();if(ac.state==="running")voicesOn();else if(st.screen)err("Tap the screen once to turn the voices on.")}
  // Somebody who sat down before voices could be chosen is asked once.
  if(!old&&st.seat>=0&&!st.seats[st.seat].sex){var x=load("g56x");if(x)send({t:"voice",sex:x});else $("#vox").showModal()}
+ if(micOn&&!st.screen&&!(g&&g.phase==="bid"&&g.turn===st.seat)){micOn=false;stopRec()} // a phone listens for one bid, not all the time
  if(voiceOn)packsFor();speakNews(old);playEarly();render();listen();if(window.Calls)Calls.update()}
 function key(c){return c.r+c.s+c.d}
-function render(){if(!st)return;if(drag){later=true;return}var g=st.g,f=document.activeElement&&document.activeElement.getAttribute("data-k"),box=$("#say2"),draft=box?box.value:"",inBox=document.activeElement===box&&!!box;
+function render(){if(!st)return;if(drag){later=true;return}var g=st.g,f=document.activeElement&&document.activeElement.getAttribute("data-k");
  var me=st.seat,base=me>=0?me:0,mine=g&&g.turn===me,h="",viewer=me<0&&!st.screen,live=g&&(g.phase==="play"||g.phase==="trick");root.className="";
  // Not for a moment when the card chosen earlier is about to be played by itself.
  var yours=mine&&me>=0&&!st.screen&&(g.phase==="bid"||g.phase==="play"&&!early);document.title=(yours?"Your turn! ":"")+TITLE;
  if(yours)h+="<div class=yours style='--gd:-"+Date.now()%1800+"ms'></div>";
- h+="<div id=app class='"+(st.screen?"screen":g&&g.phase==="bid"&&mine?"bidding":"")+"'><header class=top><div class=ttl>"+(g?score(g):"")+"<h2>Table "+st.code+(st.game?"<br>Game "+st.game.id+", hand "+st.game.hand:"")+"</h2></div>"+"<div class='tools"+(window.Calls&&Calls.joined?" oncall":"")+"'>"+tool("voice","Voices",voiceOn)+((me>=0||st.screen)&&!(window.Calls&&Calls.joined)?tool("mic","Speak your bids",micOn):"")+(me>=0&&window.Calls?Calls.tools():"")+(me>=0?tool("chat","Table chat",chatOpen):"")+(g&&g.phase==="bid"&&g.bids.length?tool("calls","Bids in this hand",callsOpen):"")+tool("menu","Menu")+"</div></header>";
+ h+="<div id=app class='"+(st.screen?"screen":g&&g.phase==="bid"&&mine?"bidding":"")+"'><header class=top><div class=ttl>"+(g?score(g):"")+"<h2>Table "+st.code+(st.game?"<br>Game "+st.game.id+", hand "+st.game.hand:"")+"</h2></div>"+"<div class=tools>"+tool("voice","Game voices",voiceOn)+(me>=0&&window.Calls?Calls.tools():"")+(me>=0?tool("chat","Table chat",chatOpen):"")+(g&&g.phase==="bid"&&g.bids.length?tool("calls","Bids in this hand",callsOpen):"")+tool("menu","Menu")+"</div>"+(me>=0&&window.Calls?Calls.bar():"")+"</header>";
  // The table takes the colour of the team with the highest bid.
  var top=g&&g.high&&g.phase!=="done"&&g.phase!=="over"?g.high.seat%2?" b":" r":"";
  h+="<div class=ring><div class='mat"+top+(top&&g.mult>1?" dbl' style='--gd:-"+Date.now()%2600+"ms":"")+"'>"+(live?trump(g):"");
@@ -256,17 +260,23 @@ function render(){if(!st)return;if(drag){later=true;return}var g=st.g,f=document
  if(g&&(live||g.phase==="bid")){var who=esc(st.seats[g.turn].name),win=g.phase==="trick"?winner(g.trick,g.high.suit):-1;
   h+="<div class='say"+(mine&&g.phase!=="trick"?" you":"")+"' aria-live=polite>"+(g.phase==="bid"?(mine?(pick.suit?"Now say your bid, or change it":g.mult>1?"The bid is doubled: bid higher, or pass":g.high?"Your turn: pick a suit to bid, or pass":"You bid first: 28 in the suit of your highest card, or higher"):who+waits(g," is bidding")):g.phase==="trick"?(win===me?"You take":esc(st.seats[win].name)+" takes")+" the trick":mine?(g.trick.length&&g.hand.some(function(c){return c.s===g.trick[0].card.s})?"Your turn: tap a "+NM[g.trick[0].card.s].slice(0,-1).toLowerCase():"Your turn: tap any card"):who+waits(g," is playing"))+"</div>";
   if(pend)h+="<div class='bid'><b>Heard: "+esc(pend.text)+"</b><div class=row><button data-k=pn data-a=pendno>Cancel</button><button class=go data-k=po data-a=pendok>Correct</button></div></div>";
-  else if(mine&&g.phase==="bid")h+=bidPanel(g);
+  else if(mine&&g.phase==="bid")h+=bidPanel(g).slice(0,-6)+sayBtn()+"</div>";else if(st.screen&&g.phase==="bid")h+=sayBtn();
   var hs=arranged(g.hand),mid=(hs.length-1)/2;
   if(hs.length)h+="<div class=hand>"+hs.map(function(c,i){var can=g.legal.some(function(x){return key(x)===key(c)}),lk=g.phase==="play"&&mine&&!can;
    return "<button class='card"+hot(c)+(can?" can":"")+(early===key(c)?" early":"")+"' style='--ro:"+((i-mid)*2.2).toFixed(1)+"deg;--dy:"+((i-mid)*(i-mid)*1.1).toFixed(1)+"px' data-k="+key(c)+" data-a=card data-v="+key(c)+(lk?" aria-disabled=true":"")+(early===key(c)?" aria-pressed=true":"")+" aria-label='"+RK[c.r]+" of "+NM[c.s]+"'>"+cardIn(c)+"</button>"}).join("")+"</div>"}
  if(g&&g.phase==="bid")h+=calls(g);else callsOpen=false;
  if(micOn&&g&&g.phase==="bid")h+="<p class=hint style='text-align:center'>"+(rec?"Listening. "+(heard?"Last heard: "+esc(heard):"Say \u201cplus one spades\u201d, \u201c30 hearts\u201d or \u201cpass\u201d."):"The mic opens when a person is due to bid.")+"</p>";
  h+="</div></div>";
- if(chatOpen&&me>=0)h+="<div class=chat><div class=log>"+st.chat.map(function(c){return "<div><b>"+esc(c.name)+"</b> "+esc(c.text)+"</div>"}).join("")+"</div><form id=cf><input id=say2 maxlength=160 placeholder='Message the table' aria-label='Message the table'><button>Send</button></form></div>";
- root.innerHTML=h;fit();if(window.Calls)Calls.place();var L=$(".log");if(L)L.scrollTop=1e6;
- if($("#say2")){$("#say2").value=draft;if(inBox)$("#say2").focus()}
+ root.innerHTML=h;fit();if(window.Calls)Calls.place();talk();
  if(f){var e=root.querySelector("[data-k='"+f+"']");if(e)e.focus()}}
+// The table chat stays outside the part that is drawn again. A phone's keyboard closes and reopens when its text box is replaced, which made the whole screen jump.
+var chatBox=$("#chat"),chatSeen="";
+function talk(){var on=!!(chatOpen&&st&&st.seat>=0);if(chatBox.hidden===on){chatBox.hidden=!on;chatSeen="";above()}if(!on)return;
+ var t=st.chat.map(function(c){return "<div><b>"+esc(c.name)+"</b> "+esc(c.text)+"</div>"}).join("");if(t===chatSeen)return;chatSeen=t;var L=$(".log");L.innerHTML=t;L.scrollTop=1e6}
+// Keeps the chat just above the keyboard, which covers the bottom of the page.
+function above(){var v=window.visualViewport;if(!v||chatBox.hidden)return;var up=Math.max(0,document.documentElement.clientHeight-v.offsetTop-v.height);if(v.scale>1.05)up=0;
+ chatBox.style.bottom=Math.round(up)+12+"px";$(".log").style.maxHeight=up>80?Math.max(60,Math.min(200,v.height*.3))+"px":""}
+if(window.visualViewport)["resize","scroll"].forEach(function(x){visualViewport.addEventListener(x,above)});
 // Tap a card to play it, or drag it onto the table. The finger lifting plays it, because a phone can drop the click of a tap right after a swipe. Dragging it along the hand moves it to another place, at any time.
 var drag=null,later=false,quiet=0;
 function drop(done){var d=drag;drag=null;var m=$(".mat");if(m)m.classList.remove("drop");if(!d)return;if(d.moved||done)quiet=Date.now(); // the click that may follow must not play a card again
@@ -306,6 +316,9 @@ function calls(g){if(!g.bids.length)return "";var h="<div class='calls"+(callsOp
    var m=/^Plus (\d)( only)?/.exec(b.text),t="<u>"+b.n+" "+(SY[b.suit]?"<s class='"+hot({s:b.suit})+"'>"+SY[b.suit]+"</s>":"NT")+(m?" (+"+m[1]+(m[2]||"")+")":"")+"</u>";
    return g.high&&b.n===g.high.n?"<em>"+t+"</em>":t}).join(" ")||"<i>Not yet</i>")+"</span></p>"}
  return h+"<button data-k=cc data-a=calls>Close</button></div>"}
+// Bidding by voice is offered only where a bid is due, in words, and never during a call, so nobody takes it for the call's microphone.
+function sayBtn(){if(!SR||window.Calls&&Calls.joined)return "";
+ return "<button class='soft say3' data-k=mic data-a=mic aria-pressed="+micOn+"><svg viewBox='0 0 24 24' aria-hidden=true>"+IC.say+"</svg>"+(st.screen?micOn?"Stop listening for bids":"Listen for spoken bids":micOn?"Stop listening":"Say your bid instead")+"</button>"}
 function fit(){var c=$(".calls");if(c&&!callsOpen)["t1","t2"].forEach(function(x){if(c.scrollHeight>c.clientHeight+1)c.classList.add(x)})}
 window.addEventListener("resize",function(){if(st&&st.g)render()});
 function trump(g){var s=g.high.suit,a=g.high.seat%2,n=g.high.n,got=g.got[a],T=team(a);
@@ -437,8 +450,8 @@ $("#who form").addEventListener("submit",function(){var n=$("#who input").value.
 $("#whob").addEventListener("click",function(){$("#who").close()});
 root.addEventListener("submit",function(e){e.preventDefault();
  if(e.target.id==="tf"){if(kind==="watch")enter({});else if(kind==="new"){if(innerWidth>620)voicesOn();enter({create:true,screen:true})}else if(kind&&kind!=="old"){naming=true;sel=-1;home()}return}
- if(e.target.id==="nf"){var nm=nameOk();if(nm)enter({name:nm,seat:sel,sex:sexOf(e.target)});return}
- var i=$("#say2");if(i&&i.value.trim()){send({t:"chat",text:i.value});i.value=""}});
+ if(e.target.id==="nf"){var nm=nameOk();if(nm)enter({name:nm,seat:sel,sex:sexOf(e.target)});return}});
+$("#chat form").addEventListener("submit",function(e){e.preventDefault();var i=$("#say2");if(i.value.trim()){send({t:"chat",text:i.value});i.value=""}});
 if(code&&load("g56c")===code)connect({code:code,name:load("g56n")});else{home();var c=code;connect({code:c,find:true})}
 window.addEventListener("pagehide",function(){save("g56c",st&&(st.seat>=0||st.screen)?st.code:"")});
 </script><script src="/calls.js"></script></body></html>

@@ -118,8 +118,8 @@ var Calls = (() => {
       micOn = !st.hasScreen; micTrack.enabled = micOn;
       sid = Math.random().toString(36).slice(2) + Date.now().toString(36); joined = true; told = null;
       if (window.stopBidMic) stopBidMic();
-      update2(); for (const o of others()) post(o.id, { type: "hello" });
-      if (!micOn) err("You joined muted, because this table has a shared screen in the room.");
+      err(""); update2(); for (const o of others()) post(o.id, { type: "hello" });
+      if (!micOn) err("You joined muted, because this table has a shared screen in the room. Tap Unmute to talk.");
     } catch (e) { problem(e, "microphone"); } finally { busy = false; draw(); }
   }
   function leave() {
@@ -146,12 +146,20 @@ var Calls = (() => {
 
   const icon = { phone: "<path d='M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z'/>", mic: "<rect x=9 y=3 width=6 height=11 rx=3 /><path d='M5 11a7 7 0 0 0 14 0M12 18v3'/>", cam: "<rect x=3 y=6 width=12 height=12 rx=2 /><path d='M15 11l6-3.500v9L15 13'/>", off: "<path d='M4 3l16 18'/>", end: "<path d='M3 14c4-5 14-5 18 0l-3 3-3.500-1.500V13q-2.500-.8-5 0v2.500L6 17z'/>" };
   const svg = x => "<svg viewBox='0 0 24 24' aria-hidden=true>" + x + "</svg>";
-  const button = (act, label, pic, cls) => "<button data-k=c" + act + " data-a=" + act + " class='" + cls + "' aria-label='" + label + "' title='" + label + "'" + (busy ? " disabled" : "") + ">" + pic + "</button>";
-  /** The call buttons for the row at the top of the page. */
+  const button = (act, label, words, pic, cls) => "<button data-k=c" + act + " data-a=" + act + " class='" + cls + "' aria-label='" + label + "' title='" + label + "'" + (busy ? " disabled" : "") + ">" + svg(pic) + words + "</button>";
+  /** The button at the top of the page that starts or joins a call. Inside a call the bar below takes over. */
   function tools() {
-    if (!joined) { const n = others().length; return button("phone", n ? "Join the call" : "Start a call", svg(icon.phone), n ? "ring1" : ""); }
-    return button("cmute", micOn ? "Mute your microphone" : "Unmute your microphone", svg(icon.mic + (micOn ? "" : icon.off)), micOn ? "" : "no") +
-      button("ccam", camTrack ? "Turn your camera off" : "Turn your camera on", svg(icon.cam + (camTrack ? "" : icon.off)), camTrack ? "" : "no") + button("phone", "Leave the call", svg(icon.end), "end");
+    if (joined) return "";
+    const n = others().length;
+    return button("phone", n ? "Join the call" : "Start a call", n ? "Join" : "Call", icon.phone, n ? "tel ring1" : "tel");
+  }
+  /** Everything about the call this player is in, in one bar with words, so nobody takes its microphone for the one that hears bids. */
+  function bar() {
+    if (!joined) return "";
+    const n = others().length + 1;
+    return "<div class=cbar role=group aria-label='Your call'><span>" + (micOn ? n > 1 ? n + " in the call" : "Waiting for others" : "Muted") + "</span>" +
+      button("cmute", micOn ? "Mute your microphone" : "Unmute your microphone", micOn ? "Mute" : "Unmute", icon.mic + (micOn ? "" : icon.off), micOn ? "" : "no") +
+      button("ccam", camTrack ? "Turn your camera off" : "Turn your camera on", "", icon.cam + (camTrack ? "" : icon.off), "") + button("phone", "Leave the call", "Leave", icon.end, "end") + "</div>";
   }
   /** A small sign beside the face of everybody in the call: a phone, a muted microphone, or dots while connecting. */
   function badge(q) {
@@ -162,7 +170,7 @@ var Calls = (() => {
   }
   let drawn = "", carded = "";
   function draw() {
-    const now = st ? tools() + st.seats.map(badge).join() : "";
+    const now = st ? tools() + bar() + st.seats.map(badge).join() : "";
     if (now !== drawn) { drawn = now; if (st) render(); }
     const p = peers.get(open), s = st && st.seats[seatOf(open)];
     const c = p && s ? "<div class=big></div><b>" + esc(s.name) + (p.mic ? "" : " (muted)") + "</b><div class=row><button data-c=hush>" + (pref(open).muted ? "Hear them again" : "Silence for me") + "</button><button data-c=hide>" + (pref(open).hidden ? "Show video" : "Hide video") + "</button><button class=go data-c=shut>Close</button></div>" : "";
@@ -195,7 +203,7 @@ var Calls = (() => {
     if (joined && ws !== told && ws && ws.readyState === 1) { told = ws; ws.send(JSON.stringify({ t: "incall", on: true })); }
     for (const id of [...peers.keys()]) if (seatOf(id) < 0) drop(id);
     const now = others();
-    if (now.length && !ringing && !joined && myId()) err(now[0].name + (now.length > 1 ? " and others are" : " is") + " in a call. Tap the phone to join.");
+    if (now.length && !ringing && !joined && myId()) err(now[0].name + (now.length > 1 ? " and others are" : " is") + " in a call. Tap Join at the top.");
     ringing = now.length > 0;
     draw();
   }
@@ -217,7 +225,7 @@ var Calls = (() => {
   async function link(on) {
     err(on ? "Starting the secure link. The first time it downloads Cloudflare's small link program, which takes up to a minute." : "Turning the secure link off.");
     const j = await fetch("/link?on=" + (on ? 1 : 0), { method: "POST" }).then(r => r.json()).catch(() => ({ error: "The game did not answer." }));
-    err(j.error || (j.link ? "The secure link is on. Phones already at the table can press the phone button; others scan the new QR code or use the invite link." : "The secure link is off."));
+    err(j.error || (j.link ? "The secure link is on. Phones already at the table can press Call; others scan the new QR code or use the invite link." : "The secure link is off."));
   }
-  return { join: () => joined ? leave() : join(), signal, update: update2, place, link, here, tools, badge, mute, camera, get joined() { return joined; }, peers };
+  return { join: () => joined ? leave() : join(), signal, update: update2, place, link, here, tools, bar, badge, mute, camera, get joined() { return joined; }, peers };
 })();
